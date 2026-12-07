@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 2 Exam · On the Road</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple:#6A2C91; --purple-soft:#F1E8F8;
+    --teal:#0E8C8C;   --teal-soft:#DDF3F2;
+    --blue:#1E78C8;   --blue-soft:#E1EEFB;
+    --pink:#C8327A;   --pink-soft:#FBE6F0;
+    --yellow:#FFC928;
+    --bg:#F7F3FB; --card:#FFFFFF; --ink:#1F1A2B; --muted:#6B6478; --line:#E4DCEC;
+    --ok:#16A34A; --warn:#F59E0B; --bad:#DC2626;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:'Nunito',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-user-select:none;user-select:none}
+  input,textarea{-webkit-user-select:text;user-select:text;font-family:inherit}
+  .hidden{display:none!important}
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px}
+
+  /* Hero */
+  .hero{background:linear-gradient(135deg,#123B6B 0%,#1E78C8 55%,#F28C28 125%);color:#fff;padding:28px 0 34px;position:relative;overflow:hidden}
+  .hero:before{content:"";position:absolute;right:-70px;top:-70px;width:260px;height:260px;border-radius:50%;border:28px solid rgba(255,201,40,.35)}
+  .hero .wrap{display:flex;align-items:center;gap:18px;position:relative;z-index:1}
+  .unit{font-size:64px;font-weight:900;color:var(--purple);background:var(--yellow);border-radius:50%;width:92px;height:92px;display:grid;place-items:center;flex:0 0 auto;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  .hero h1{margin:0;font-size:clamp(26px,5vw,40px);font-weight:900;letter-spacing:.3px}
+  .hero p{margin:4px 0 0;opacity:.92;font-weight:700}
+
+  /* Top bar */
+  .topbar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.04)}
+  .topbar .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+  .who{font-weight:800;font-size:15px;flex:1 1 auto;min-width:150px}
+  .who small{display:block;color:var(--muted);font-weight:600;font-size:12px}
+  .progress{flex:1 1 200px;min-width:150px}
+  .bar{height:10px;background:#ECE4F3;border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--teal));transition:width .3s}
+  .progress span{font-size:12px;color:var(--muted);font-weight:700}
+  .exits{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--muted)}
+  .dot{width:14px;height:14px;border-radius:50%;background:var(--ok)}
+  .dot.used{background:#E5E7EB}
+  @media (max-width:560px){
+    .topbar .wrap{gap:6px 12px}
+    .who{min-width:0}
+    .exits span:first-child{display:none}
+    .progress{order:3;flex:1 1 100%}
+  }
+
+  /* Cards */
+  .card{background:var(--card);border-radius:18px;padding:22px;margin:20px 0;box-shadow:0 4px 18px rgba(60,20,90,.07);border:1px solid var(--line)}
+  .start h2{margin-top:0}
+  .rules{background:var(--purple-soft);border-radius:12px;padding:14px 16px;margin:14px 0}
+  .rules li{margin:4px 0}
+  label.field{display:block;font-weight:800;margin:12px 0 6px}
+  .input{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:12px;font-size:16px;outline:none;background:#fff;color:var(--ink)}
+  .input:focus{border-color:var(--purple)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:14px 26px;font-weight:900;font-size:16px;cursor:pointer;background:var(--purple);color:#fff;box-shadow:0 6px 16px rgba(106,44,145,.35);font-family:inherit}
+  .btn:hover{filter:brightness(1.08)}
+  .btn.secondary{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+
+  /* Part headers */
+  .part{display:flex;align-items:center;gap:12px;margin:34px 0 6px}
+  .part .tag{background:var(--ink);color:#fff;font-weight:900;border-radius:10px;padding:4px 12px;font-size:14px;letter-spacing:.5px}
+  .part h2{margin:0;font-size:24px;font-weight:900}
+  .part p{margin:0;color:var(--muted);font-weight:700;font-size:14px}
+
+  /* Sections */
+  .section{border-radius:18px;margin:18px 0 26px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 4px 18px rgba(60,20,90,.07)}
+  .sec-head{display:flex;align-items:center;gap:12px;padding:14px 18px;color:#fff}
+  .badge{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:900;font-size:19px;flex:0 0 auto}
+  .sec-head h3{margin:0;font-size:19px;font-weight:900}
+  .sec-head small{display:block;font-weight:700;opacity:.9;font-size:13px}
+  .sec-body{padding:6px 18px 18px}
+  .instr{font-weight:800;margin:14px 0 6px}
+  .listening .sec-head{background:var(--teal)} .listening .badge{color:var(--teal)} .listening .q.answered{border-left-color:var(--teal)}
+  .grammar .sec-head{background:var(--blue)}   .grammar .badge{color:var(--blue)}   .grammar .q.answered{border-left-color:var(--blue)}
+  .writing .sec-head{background:var(--pink)}   .writing .badge{color:var(--pink)}
+  .speaking .sec-head{background:#E07A14}     .speaking .badge{color:#E07A14;font-size:17px}
+
+  /* Speaking */
+  .card-pic{border-radius:16px;padding:16px 18px;margin:12px 0;color:#fff;background:linear-gradient(135deg,#0F5E8C,#16A3B8);position:relative;overflow:hidden}
+  .card-pic h4{margin:0 0 8px;font-size:20px;font-weight:900}
+  .card-pic ul{margin:0;padding-left:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;font-weight:700}
+  @media (max-width:560px){.card-pic ul{grid-template-columns:1fr}}
+  .vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin:12px 0}
+  .vs .side{background:#FFF1E2;border-radius:14px;padding:12px;text-align:center;font-weight:800}
+  .vs .side big{display:block;font-size:40px;line-height:1.2}
+  .vs .mid{display:grid;place-items:center;font-weight:900;color:#E07A14;font-size:20px}
+  .useful{background:#FFF7EC;border-radius:12px;padding:10px 14px;margin:10px 0;font-size:15px}
+  .useful em{font-style:normal;background:#FFE3BF;border-radius:6px;padding:0 5px;font-weight:700}
+  .rec{background:#FFF7EC;border:2px solid #F6D3A8;border-radius:14px;padding:14px;margin-top:12px}
+  .rec .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .recbtn{border:0;border-radius:999px;padding:12px 20px;font-weight:900;font-size:16px;cursor:pointer;font-family:inherit;color:#fff;background:#D62F2F;box-shadow:0 5px 14px rgba(214,47,47,.3)}
+  .recbtn.stop{background:var(--ink);box-shadow:none}
+  .recbtn:disabled{opacity:.5;cursor:not-allowed}
+  .timer{font-weight:900;font-variant-numeric:tabular-nums;font-size:18px}
+  .timer .live{display:inline-block;width:12px;height:12px;border-radius:50%;background:#D62F2F;margin-right:6px;animation:blink 1s infinite}
+  @keyframes blink{50%{opacity:.2}}
+  .recstatus{font-weight:800;font-size:14px;color:var(--muted)}
+  .recstatus.ok{color:var(--ok)} .recstatus.err{color:var(--bad)} .recstatus.busy{color:#B45309}
+  .rec audio{width:100%;margin-top:10px}
+
+  /* Audio */
+  .player{background:var(--teal-soft);border-radius:14px;padding:14px;margin:14px 0 4px;display:flex;flex-direction:column;gap:10px}
+  .player audio{width:100%}
+  .player .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .pill{border:2px solid #BFE3E1;background:#fff;border-radius:999px;padding:7px 14px;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit;color:var(--ink)}
+  .pill.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+  .pill.help{border-color:#F3C6D9}
+  .pill.help.used{background:var(--pink-soft);border-color:var(--pink);color:#8A1F52}
+  .plays{font-size:13px;color:var(--muted);font-weight:700;margin-left:auto}
+  .transcript{background:#FFFDF4;border:2px dashed #F3D98A;border-radius:12px;padding:12px 14px;max-height:320px;overflow:auto}
+  .transcript p{margin:0 0 8px}
+  .transcript b{color:var(--purple)}
+
+  .q{border-left:4px solid #EEE;padding:10px 0 10px 14px;margin:12px 0;transition:border-color .2s}
+  .qt{margin:0 0 8px;font-weight:700}
+  .num{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:8px;background:#EFE8F5;font-weight:900;font-size:13px;margin-right:8px}
+  .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  @media (max-width:560px){.opts{grid-template-columns:1fr}}
+  .opt{display:flex;align-items:center;gap:10px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;cursor:pointer;font-weight:600;background:#fff;transition:all .15s}
+  .opt:hover{border-color:#CDBEDB}
+  .opt input{accent-color:var(--purple);width:18px;height:18px;flex:0 0 auto}
+  .opt:has(input:checked){border-color:var(--ink);background:#F8F4FC}
+  .gapline{line-height:2.4}
+  .gapin{display:inline-block;width:170px;max-width:100%;padding:6px 10px;border:0;border-bottom:3px solid var(--ink);border-radius:8px 8px 0 0;background:#F6F2FA;font-size:16px;font-weight:700;outline:none;color:var(--ink)}
+  .gapin:focus{border-bottom-color:var(--purple);background:#EFE6F7}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+  .chip{background:var(--blue-soft);color:#0B4F78;padding:4px 10px;border-radius:999px;font-weight:800;font-size:14px}
+  .bank{background:var(--blue-soft);border-radius:12px;padding:10px 14px;font-weight:700;margin:10px 0}
+
+  /* Writing */
+  .msg{background:#E9F7EF;border-radius:16px 16px 16px 4px;padding:14px 16px;max-width:520px;margin:12px 0;box-shadow:0 2px 0 #CDEBD9}
+  .msg .from{font-weight:900;color:#1C7A45;font-size:14px}
+  textarea.input{min-height:200px;resize:vertical;line-height:1.6}
+  .wc{display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:var(--muted);margin-top:6px}
+  .wc .good{color:var(--ok)}
+  .checklist{background:var(--pink-soft);border-radius:12px;padding:12px 16px;margin:10px 0}
+  .checklist li{margin:3px 0}
+
+  .submit-area{text-align:center;padding:10px 0 50px}
+
+  /* Modal */
+  .modal{position:fixed;inset:0;background:rgba(20,10,30,.6);display:grid;place-items:center;z-index:50;padding:16px}
+  .modal .box{background:#fff;border-radius:20px;max-width:440px;width:100%;padding:26px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+  .modal .icon{font-size:46px}
+  .modal h3{margin:6px 0;font-size:22px;font-weight:900}
+  .modal.danger .box{border-top:8px solid var(--bad)}
+  .modal.caution .box{border-top:8px solid var(--warn)}
+  .modal.info .box{border-top:8px solid var(--pink)}
+  .modal .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+
+  .done{text-align:center;padding:40px 22px}
+  .done .icon{font-size:64px}
+  .done h2{font-weight:900}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="unit">2</div>
+    <div>
+      <h1>On the road · Unit Test</h1>
+      <p>Listening · Grammar · Writing · Speaking</p>
+    </div>
+  </div>
+</header>
+
+<div class="topbar hidden" id="topbar">
+  <div class="wrap">
+    <div class="who" id="whoName">—<small id="whoCourse"></small></div>
+    <div class="progress">
+      <div class="bar"><i id="progBar"></i></div>
+      <span id="progTxt">0 answered</span>
+    </div>
+    <div class="exits" title="Tab changes left">
+      <span>Tab changes:</span>
+      <span class="dot" id="d1"></span><span class="dot" id="d2"></span><span class="dot" id="d3"></span><span class="dot" id="d4"></span><span class="dot" id="d5"></span>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- START -->
+  <section class="card start" id="screenStart">
+    <h2>Before you start</h2>
+    <div class="rules">
+      <strong>Reglas del examen</strong>
+      <ul>
+        <li>Usa <strong>audífonos con micrófono</strong>. Puedes escuchar cada audio las veces que necesites.</li>
+        <li>En la parte de <strong>Speaking</strong> te vas a grabar. Cuando el navegador lo pida, presiona <strong>"Permitir"</strong> para usar el micrófono.</li>
+        <li>Si no entiendes un audio, puedes presionar <strong>"Show transcript"</strong> para leerlo. Tu docente verá que usaste esa ayuda.</li>
+        <li>Tus respuestas se guardan automáticamente.</li>
+        <li>Tienes <strong>5 oportunidades</strong> para salir de esta pestaña (cambiar de pestaña, minimizar o abrir otra app). Si sales una <strong>sexta vez</strong>, tu examen se enviará <strong>automáticamente</strong>.</li>
+        <li>No se permite copiar ni pegar texto.</li>
+      </ul>
+    </div>
+    <label class="field" for="stName">Full name / Nombre completo</label>
+    <input class="input" id="stName" autocomplete="off" placeholder="e.g. María Fernanda López">
+    <label class="field" for="stCourse">Grade / Curso y paralelo</label>
+    <input class="input" id="stCourse" autocomplete="off" placeholder="e.g. 2do A">
+    <p style="margin-top:18px"><button class="btn" id="btnStart" type="button">Start the exam →</button></p>
+  </section>
+
+  <!-- EXAM -->
+  <form id="screenExam" class="hidden" onsubmit="return false">
+
+    <div class="part"><span class="tag">PART 1</span><div><h2>Listening</h2><p>4 tracks · 32 points</p></div></div>
+    <div id="listening"></div>
+
+    <div class="part"><span class="tag">PART 2</span><div><h2>Grammar</h2><p>15 points</p></div></div>
+    <div id="grammar"></div>
+
+    <div class="part"><span class="tag">PART 3</span><div><h2>Writing</h2><p>Teacher-graded</p></div></div>
+
+    <section class="section writing">
+      <div class="sec-head"><div class="badge">W1</div><div><h3>A postcard from a trip</h3><small>50–80 words</small></div></div>
+      <div class="sec-body">
+        <p class="instr">Write a postcard to a friend about a trip (real or imaginary).</p>
+        <div class="checklist">
+          <strong>Include:</strong>
+          <ul>
+            <li>Where you went and <strong>how you traveled</strong> (<em>We flew… / We took the bus… / We rode…</em>).</li>
+            <li>What the place was like: use <strong>three travel adjectives</strong> (crowded, historic, modern, noisy, quiet, delicious, comfortable, traditional, unusual…).</li>
+            <li><strong>One comparison</strong> (<em>The beach was quieter than…</em>).</li>
+          </ul>
+        </div>
+        <textarea class="input" id="W1" spellcheck="false" placeholder="Hi …! Greetings from …! We traveled by …"></textarea>
+        <div class="wc"><span id="wc1">0 words</span><span>Goal: 50–80 words</span></div>
+      </div>
+    </section>
+
+    <section class="section writing">
+      <div class="sec-head"><div class="badge">W2</div><div><h3>Transportation in my city</h3><small>70–100 words</small></div></div>
+      <div class="sec-body">
+        <p class="instr">Compare two or three types of transportation in your city (bus, car, bike, taxi, walking, cable car…).</p>
+        <div class="checklist">
+          <strong>Include:</strong>
+          <ul>
+            <li>At least <strong>three comparative</strong> sentences with <em>than</em>.</li>
+            <li>One with <strong>more</strong> or <strong>less</strong> (<em>more comfortable, less expensive…</em>).</li>
+            <li>One <strong>irregular</strong> comparative (<em>better</em> or <em>worse</em>).</li>
+            <li>Which one <strong>you prefer</strong> and why.</li>
+          </ul>
+        </div>
+        <textarea class="input" id="W2" spellcheck="false" placeholder="In my city, people usually go by … A taxi is faster than …"></textarea>
+        <div class="wc"><span id="wc2">0 words</span><span>Goal: 70–100 words</span></div>
+      </div>
+    </section>
+
+    <div class="part"><span class="tag">PART 4</span><div><h2>Speaking</h2><p>Record your voice · Teacher-graded</p></div></div>
+
+    <section class="section speaking">
+      <div class="sec-head"><div class="badge">🎙️</div><div><h3>Speaking 1 · Describe a vacation</h3><small>Talk for 45–90 seconds</small></div></div>
+      <div class="sec-body">
+        <p class="instr">Imagine you went on vacation to Venice last month. Look at the card and talk about your trip.</p>
+        <div class="card-pic">
+          <h4>📍 Venice, Italy</h4>
+          <ul>
+            <li>✈️ Plane: 12 hours</li>
+            <li>🚤 Boats on the canals</li>
+            <li>🏛️ Old buildings and bridges</li>
+            <li>👥 Thousands of tourists</li>
+            <li>🍝 Pizza, pasta and ice cream</li>
+            <li>☀️ Very hot: 34 °C</li>
+          </ul>
+        </div>
+        <div class="useful"><strong>Useful language:</strong> <em>Last month, I went to…</em> <em>We flew / We took a boat…</em> <em>It was really crowded / historic / delicious…</em> <em>It looks like…</em> <em>It was hotter than…</em></div>
+        <div class="rec" data-task="S1"></div>
+      </div>
+    </section>
+
+    <section class="section speaking">
+      <div class="sec-head"><div class="badge">🎙️</div><div><h3>Speaking 2 · Bus or bike?</h3><small>Talk for 45–90 seconds</small></div></div>
+      <div class="sec-body">
+        <p class="instr">Which is better to go to school: the bus or a bike? Compare them and say which one you prefer and why.</p>
+        <div class="vs">
+          <div class="side"><big>🚌</big>Bus</div>
+          <div class="mid">VS</div>
+          <div class="side"><big>🚲</big>Bike</div>
+        </div>
+        <div class="useful"><strong>Think about:</strong> fast · cheap · safe · comfortable · healthy · noisy · easy · good / bad for the planet<br><strong>Useful language:</strong> <em>A bike is cheaper than…</em> <em>The bus is more comfortable than…</em> <em>…is better / worse because…</em> <em>I prefer…</em></div>
+        <div class="rec" data-task="S2"></div>
+      </div>
+    </section>
+
+    <div class="submit-area">
+      <button class="btn" id="btnSubmit" type="button">Submit my exam ✓</button>
+    </div>
+  </form>
+
+  <!-- DONE -->
+  <section class="card done hidden" id="screenDone">
+    <div class="icon" id="doneIcon">⏳</div>
+    <h2 id="doneTitle">Sending…</h2>
+    <p id="doneMsg">Please wait.</p>
+    <p><button class="btn secondary hidden" id="btnRetry" type="button">Try sending again</button></p>
+  </section>
+</main>
+
+<!-- TAB WARNING -->
+<div class="modal caution hidden" id="warnModal">
+  <div class="box">
+    <div class="icon">⚠️</div>
+    <h3 id="warnTitle">You left the exam</h3>
+    <p id="warnMsg"></p>
+    <button class="btn" id="warnOk" type="button">Back to the exam</button>
+  </div>
+</div>
+
+<!-- TRANSCRIPT CONFIRM -->
+<div class="modal info hidden" id="helpModal">
+  <div class="box">
+    <div class="icon">📄</div>
+    <h3>Show the transcript?</h3>
+    <p>Puedes leer lo que dice el audio. <strong>Tu docente verá que usaste esta ayuda</strong> en este track.</p>
+    <div class="actions">
+      <button class="btn secondary" id="helpNo" type="button">No, I'll listen again</button>
+      <button class="btn" id="helpYes" type="button">Yes, show it</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   CONFIGURACIÓN — pega aquí la URL de tu Apps Script (/exec)
+   (la URL de la implementación de la hoja NUEVA)
+   ========================================================= */
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwgk2QCvn2gdANhZTDIcxtIJYOtCIVIwd7OBwQsxqEVQpEx0fI66Za8Z5zXElrNetbNMA/exec';
+const EXAM_ID = 'unit2';
+const MAX_EXITS = 5;
+const STORAGE_KEY = 'unit2_on_the_road_exam_v1';
+
+/* Preguntas (las respuestas correctas están SOLO en Apps Script) */
+const SECTIONS = [{"id": "L1", "skill": "listening", "audio": "track1", "title": "Track 1 · A trip to Australia", "instr": "Listen to Sofia and Daniel. Choose the correct answer or write the missing word or number.", "items": [{"id": "L1_1", "type": "mc", "q": "How did Daniel get to the airport in Los Angeles?", "opts": ["His dad drove him.", "He took a bus.", "He took the subway.", "He took a taxi."]}, {"id": "L1_2", "type": "mc", "q": "Why did they take the subway?", "opts": ["It was cheaper than a bus.", "It was more comfortable than a car.", "It was faster than a taxi.", "It was near their hotel."]}, {"id": "L1_3", "type": "gap", "q": "The flight to Sydney was ___ hours long."}, {"id": "L1_4", "type": "mc", "q": "What was the plane like?", "opts": ["Smaller and noisier than he expected.", "Faster but less comfortable than a train.", "Bigger and more comfortable than he expected.", "Older and more crowded than other planes."]}, {"id": "L1_5", "type": "gap", "q": "On the first day, they sailed on a ___ across Sydney Harbour."}, {"id": "L1_6", "type": "mc", "q": "The small town in the country was noisier than Sydney.", "opts": ["True", "False"]}, {"id": "L1_7", "type": "mc", "q": "What did Daniel ride on the farm?", "opts": ["A bus", "A motorcycle", "A bike", "A horse"]}, {"id": "L1_8", "type": "gap", "q": "Next year, Daniel wants to take the ___ across the country."}]}, {"id": "L2", "skill": "listening", "audio": "track2", "title": "Track 2 · Radio report: transportation of the future", "instr": "Listen to the radio report. Write a number or choose the correct answer.", "items": [{"id": "L2_1", "type": "mc", "q": "What does the SkyCar look like?", "opts": ["A normal sports car with wings.", "A big motorcycle.", "A bus with wings.", "A small helicopter."]}, {"id": "L2_2", "type": "gap", "q": "The SkyCar changes from a car into a plane in ___ minutes."}, {"id": "L2_3", "type": "gap", "q": "In the air, the SkyCar flies at ___ kilometers per hour."}, {"id": "L2_4", "type": "mc", "q": "How much does one SkyCar cost?", "opts": ["About $50,000", "About $150,000", "About $5,000,000", "About $500,000"]}, {"id": "L2_5", "type": "mc", "q": "Why is the Robo-Bus quieter and cleaner?", "opts": ["Because it's electric.", "Because it doesn't have passengers.", "Because it's smaller.", "Because a computer drives it."]}, {"id": "L2_6", "type": "gap", "q": "The Robo-Bus only has ___ seats."}, {"id": "L2_7", "type": "mc", "q": "The Hoverboard X is easier to ride than a bike.", "opts": ["True", "False"]}, {"id": "L2_8", "type": "gap", "q": "The battery of the Hoverboard X only lasts for ___ minutes."}]}, {"id": "L3", "skill": "listening", "audio": "track3", "title": "Track 3 · Vacation pictures", "instr": "Listen to Ella and Tom. Write the adjective you hear (1–4). Then choose the correct answer (5–8).", "items": [{"id": "L3_1", "type": "gap", "q": "Ella: \"It's a really ___ building.\""}, {"id": "L3_2", "type": "gap", "q": "Ella: \"It was exciting, but it was really crowded and ___ .\""}, {"id": "L3_3", "type": "gap", "q": "Ella: \"They're ___ in this part of Mexico.\""}, {"id": "L3_4", "type": "gap", "q": "Ella: \"It was ___ , better than pizza!\""}, {"id": "L3_5", "type": "mc", "q": "What does Ella say about the subway in Mexico City?", "opts": ["It was more comfortable than the bus.", "It was more expensive than a taxi.", "It was cheaper than a taxi, but very crowded.", "It was faster than a taxi, and very quiet."]}, {"id": "L3_6", "type": "mc", "q": "What did Ella buy for her brother?", "opts": ["A pizza", "A toy car", "A big tortilla", "A green dragon"]}, {"id": "L3_7", "type": "mc", "q": "The hotel on the beach was noisier than the hotel in Mexico City.", "opts": ["True", "False"]}, {"id": "L3_8", "type": "mc", "q": "How long was the flight to the beach town?", "opts": ["14 minutes", "40 minutes", "10 hours", "4 hours"]}]}, {"id": "L4", "skill": "listening", "audio": "track4", "title": "Track 4 · Choosing a hotel", "instr": "Listen to Max and his mom. Complete the information (1–4). Then choose the correct answer (5–8).", "items": [{"id": "L4_1", "type": "gap", "q": "Bay View Hotel: $___ a night."}, {"id": "L4_2", "type": "gap", "q": "City Star Hotel: ___ rooms."}, {"id": "L4_3", "type": "gap", "q": "From the Bay View to downtown by bus: about ___ minutes."}, {"id": "L4_4", "type": "gap", "q": "Breakfast at the City Star: $___ per person."}, {"id": "L4_5", "type": "mc", "q": "Which hotel is quieter?", "opts": ["The Bay View Hotel", "The City Star Hotel"]}, {"id": "L4_6", "type": "mc", "q": "What is better about the rooms at the City Star?", "opts": ["They have balconies with views.", "They're more modern and have big TVs.", "They're more comfortable.", "They're cheaper."]}, {"id": "L4_7", "type": "mc", "q": "From the City Star, they can go on foot to the museums.", "opts": ["True", "False"]}, {"id": "L4_8", "type": "mc", "q": "Which hotel do they choose, and why?", "opts": ["The Bay View, because it's near the museums.", "The Bay View, because it's cheaper, quieter and more comfortable.", "The City Star, because it has a swimming pool.", "The City Star, because it's bigger and more modern."]}]}, {"id": "G1", "skill": "grammar", "title": "Short comparative adjectives", "instr": "Complete with the comparative form of the adjective in brackets. In number 5, write a full sentence with than.", "items": [{"id": "G1_1", "type": "gap", "q": "The bus is ___ (cheap) than a taxi."}, {"id": "G1_2", "type": "gap", "q": "New York is ___ (big) than Chicago."}, {"id": "G1_3", "type": "gap", "q": "Riding a bike is ___ (easy) than driving a car."}, {"id": "G1_4", "type": "gap", "q": "Today is ___ (hot) than yesterday."}, {"id": "G1_5", "type": "write", "q": "(a train / fast / a bus)", "lead": "Write a sentence:", "words": ["a train", "fast", "a bus"]}]}, {"id": "G2", "skill": "grammar", "title": "Long and irregular comparative adjectives", "instr": "Complete with the comparative form. Use more, less, better or worse.", "items": [{"id": "G2_1", "type": "gap", "q": "Planes are ___ (expensive) than trains."}, {"id": "G2_2", "type": "gap", "q": "This hotel is ___ (good) than the old one."}, {"id": "G2_3", "type": "gap", "q": "The traffic today is ___ (bad) than yesterday."}, {"id": "G2_4", "type": "gap", "q": "My new bed is ___ (comfortable) than my old bed."}, {"id": "G2_5", "type": "gap", "q": "A bike is ___ (less / noisy) than a motorcycle."}]}, {"id": "G3", "skill": "grammar", "title": "Transportation verbs", "instr": "Choose the correct option.", "items": [{"id": "G3_1", "type": "mc", "q": "Last summer, we ______ a ferry to the island.", "opts": ["rode on", "drove", "sailed on", "flew"]}, {"id": "G3_2", "type": "mc", "q": "My dad ______ the car to the beach.", "opts": ["sailed", "flew", "rode", "drove"]}, {"id": "G3_3", "type": "mc", "q": "I ______ my bike to school yesterday.", "opts": ["rode", "drove", "flew", "took"]}, {"id": "G3_4", "type": "mc", "q": "They ______ to Sydney. The flight was 15 hours!", "opts": ["drove", "flew", "sailed", "rode"]}, {"id": "G3_5", "type": "mc", "q": "\"How do you get to school?\" \"I walk. I go ______.\"", "opts": ["on foot", "by foot", "with foot", "in foot"]}]}];
+const TRANSCRIPTS = {
+ "track1": {
+  "title": "Track 1 · A trip to Australia",
+  "lines": [
+   [
+    "Sofia",
+    "Hi Daniel! Welcome back! How was Australia?"
+   ],
+   [
+    "Daniel",
+    "Hi Sofia! It was amazing. Really, it was the best trip of my life."
+   ],
+   [
+    "Sofia",
+    "How did you get there? It's really far!"
+   ],
+   [
+    "Daniel",
+    "Yes, it's very far. First, we took the subway to the airport in Los Angeles. The traffic in L.A. is terrible, so the subway was faster than a taxi. Then we flew to Sydney. The flight was fifteen hours long!"
+   ],
+   [
+    "Sofia",
+    "Fifteen hours? That sounds terrible!"
+   ],
+   [
+    "Daniel",
+    "Well, it wasn't so bad. The plane was bigger and more comfortable than I expected. I watched four movies, and I slept a lot."
+   ],
+   [
+    "Sofia",
+    "And what was Sydney like?"
+   ],
+   [
+    "Daniel",
+    "It was beautiful, but it was really crowded. It was hotter than here, too. On the first day, we sailed on a ferry across Sydney Harbour to my uncle's house. The ferry was slower than the bus, but it was more relaxing, and the views were incredible. We saw the Opera House from the water."
+   ],
+   [
+    "Sofia",
+    "Wow! Did you stay in Sydney all the time?"
+   ],
+   [
+    "Daniel",
+    "No. The next day, my uncle drove us to a small town in the country, about five hundred kilometers from Sydney. The town was quieter than Sydney, and the people were really friendly."
+   ],
+   [
+    "Sofia",
+    "What did you do there?"
+   ],
+   [
+    "Daniel",
+    "My cousin has a motorcycle, and he rode it around the farm every day. I didn't ride the motorcycle, because I don't have a license. I rode a bike! It was less exciting, but it was safer."
+   ],
+   [
+    "Sofia",
+    "Ha ha! Good idea. And how was the food?"
+   ],
+   [
+    "Daniel",
+    "Delicious! My aunt made a big barbecue every night. Australian barbecues are better than our cookouts, I think."
+   ],
+   [
+    "Sofia",
+    "Hey! Our cookouts are great!"
+   ],
+   [
+    "Daniel",
+    "OK, OK. They're both great. Next year, I want to go back, and this time I want to take the train across the country."
+   ]
+  ]
+ },
+ "track2": {
+  "title": "Track 2 · Radio report: transportation of the future",
+  "lines": [
+   [
+    "Reporter",
+    "Good morning, and welcome to Future Talk. How are you getting to school today? By bus? By car? On foot? Well, in twenty years, transportation is going to be very different. Today, we're looking at three amazing prototypes."
+   ],
+   [
+    "Reporter",
+    "The first one is the SkyCar. It looks like a normal sports car, but it has wings! In only three minutes, it changes from a car into a small plane. In the air, it flies at two hundred kilometers per hour. That's faster than a car, and you never have problems with traffic! But there's one problem: it's very expensive. One SkyCar costs about five hundred thousand dollars."
+   ],
+   [
+    "Reporter",
+    "The second prototype is the Robo-Bus. It's a bus without a driver. A computer drives it! The Robo-Bus is smaller than a normal bus. It only has twelve seats, but it's quieter and cleaner, because it's electric. Engineers say it's safer than a normal bus, because computers don't get tired. Some cities are testing Robo-Buses right now."
+   ],
+   [
+    "Reporter",
+    "The third prototype is my favorite: the Hoverboard X. It looks like a skateboard, but it doesn't have wheels. It flies thirty centimeters above the ground! It's more exciting than a bike, but it's also more difficult to ride. And the battery only lasts for ten minutes, so you can't go very far."
+   ],
+   [
+    "Reporter",
+    "So, which one is better? The SkyCar is faster, but the Robo-Bus is cheaper and greener. And the Hoverboard X? It's less useful, but it's a lot more fun! Tell us what you think. Call us now. This is Future Talk."
+   ]
+  ]
+ },
+ "track3": {
+  "title": "Track 3 · Vacation pictures",
+  "lines": [
+   [
+    "Tom",
+    "Hey Ella, are those your vacation pictures? Can I see?"
+   ],
+   [
+    "Ella",
+    "Sure! These are from our trip to Mexico last summer."
+   ],
+   [
+    "Tom",
+    "Where's that? It looks like a palace."
+   ],
+   [
+    "Ella",
+    "It's the Palace of Fine Arts in Mexico City. It's a really historic building, but inside, it's more modern than you think."
+   ],
+   [
+    "Tom",
+    "Cool. What was Mexico City like?"
+   ],
+   [
+    "Ella",
+    "It was exciting, but it was really crowded and noisy. There were thousands of cars and people everywhere. The subway was cheaper than a taxi, but it was very crowded in the morning."
+   ],
+   [
+    "Tom",
+    "That sounds stressful!"
+   ],
+   [
+    "Ella",
+    "A little. Look at this one. This is a market in the south of Mexico."
+   ],
+   [
+    "Tom",
+    "Wow! What are those? They look like toys."
+   ],
+   [
+    "Ella",
+    "They're colorful wooden animals. They're traditional in this part of Mexico. I bought a green dragon for my brother."
+   ],
+   [
+    "Tom",
+    "That sounds fun. And what's this? It looks like a pizza."
+   ],
+   [
+    "Ella",
+    "It's a big tortilla with beans, cheese, and meat. It was delicious, better than pizza!"
+   ],
+   [
+    "Tom",
+    "Better than pizza? No way!"
+   ],
+   [
+    "Ella",
+    "Really! And this is our hotel in a small town on the beach."
+   ],
+   [
+    "Tom",
+    "It looks beautiful. What was it like?"
+   ],
+   [
+    "Ella",
+    "It was small, but it was quieter than the hotel in Mexico City, and the beds were really comfortable. Every morning, we walked to the beach. We didn't need the car."
+   ],
+   [
+    "Tom",
+    "That sounds perfect. How did you get to the beach town?"
+   ],
+   [
+    "Ella",
+    "We flew. You can take the bus, but it takes ten hours. The plane was more expensive, but it was much faster. Only forty minutes!"
+   ],
+   [
+    "Tom",
+    "I want to go to Mexico next year!"
+   ]
+  ]
+ },
+ "track4": {
+  "title": "Track 4 · Choosing a hotel",
+  "lines": [
+   [
+    "Mom",
+    "Max, can you help me? I'm looking for a hotel for our weekend in San Francisco. There are two hotels I like."
+   ],
+   [
+    "Max",
+    "Sure, Mom. What are they?"
+   ],
+   [
+    "Mom",
+    "The first one is the Bay View Hotel. It's near the Golden Gate Bridge. It's one hundred and twenty dollars a night."
+   ],
+   [
+    "Max",
+    "And the other one?"
+   ],
+   [
+    "Mom",
+    "The second one is the City Star Hotel. It's downtown, near the stores and the museums. It's more expensive. It's one hundred and sixty dollars a night."
+   ],
+   [
+    "Max",
+    "Hmm. Which one is bigger?"
+   ],
+   [
+    "Mom",
+    "The City Star is bigger. It has three hundred rooms. The Bay View only has forty rooms, so it's smaller, but it's quieter."
+   ],
+   [
+    "Max",
+    "What are the rooms like?"
+   ],
+   [
+    "Mom",
+    "Look at the pictures. The rooms at the City Star are more modern, and they have big TVs. The Bay View rooms are older, but they look more comfortable. And they have balconies with views of the bridge."
+   ],
+   [
+    "Max",
+    "Wow, I love that! What about transportation?"
+   ],
+   [
+    "Mom",
+    "Well, from the City Star, we can walk everywhere. We can go on foot to the museums and the stores. From the Bay View, we need to take the bus. It's about twenty minutes to downtown."
+   ],
+   [
+    "Max",
+    "Twenty minutes isn't bad. And we can rent bikes and ride them across the bridge!"
+   ],
+   [
+    "Mom",
+    "That sounds fun. Oh, and the Bay View has a free breakfast. At the City Star, breakfast costs fifteen dollars per person."
+   ],
+   [
+    "Max",
+    "Then the Bay View is cheaper and better! The rooms are more comfortable, it's quieter, and the breakfast is free."
+   ],
+   [
+    "Mom",
+    "But the City Star has a swimming pool."
+   ],
+   [
+    "Max",
+    "Mom, it's San Francisco. The water is colder than ice! Let's choose the Bay View."
+   ],
+   [
+    "Mom",
+    "OK, OK. The Bay View it is. I'm booking it now."
+   ]
+  ]
+ }
+};
+
+const ALL_ITEMS = SECTIONS.flatMap(s => s.items);
+const SPEAK_TASKS = ['S1','S2'];
+const MAX_REC_SECONDS = 120;
+const TOTAL_TASKS = ALL_ITEMS.length + 2 + SPEAK_TASKS.length; // + writing + speaking
+const LETTERS = ['a','b','c','d'];
+
+/* ================= ESTADO ================= */
+function freshState(){
+  return {started:false, submitted:false, delivered:false, name:'', course:'', exits:0,
+          answers:{}, w1:'', w2:'', transcripts:{}, plays:{}, speaking:{},
+          startedAt:null, submittedAt:null, submissionId:null, reason:null};
+}
+let state;
+try { state = Object.assign(freshState(), JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}); } catch(e){ state = freshState(); }
+function saveState(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){} }
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ================= RENDER ================= */
+function renderItem(it, num){
+  let h = `<div class="q" data-id="${it.id}">`;
+  if (it.type === 'mc'){
+    h += `<p class="qt"><span class="num">${num}</span>${esc(it.q)}</p><div class="opts">`;
+    it.opts.forEach((o, k) => {
+      h += `<label class="opt"><input type="radio" name="${it.id}" value="${LETTERS[k]}"><span><strong>${LETTERS[k]}</strong>&nbsp; ${esc(o)}</span></label>`;
+    });
+    h += `</div>`;
+  } else if (it.type === 'gap'){
+    const [before, after] = it.q.split('___');
+    h += `<p class="qt gapline"><span class="num">${num}</span>${esc(before)}<input class="gapin" type="text" name="${it.id}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer ${num}">${esc(after || '')}</p>`;
+  } else if (it.type === 'write'){
+    h += `<p class="qt"><span class="num">${num}</span>${esc(it.lead || 'Write the question:')}</p>`;
+    if (it.words) h += `<div class="chips">${it.words.map(w => `<span class="chip">${esc(w)}</span>`).join('')}</div>`;
+    h += `<input class="input" type="text" name="${it.id}" autocomplete="off" spellcheck="false" placeholder="Write the full question">`;
+  }
+  return h + `</div>`;
+}
+
+function renderSection(sec){
+  const badge = sec.skill === 'listening' ? '🎧' : 'G';
+  let h = `<section class="section ${sec.skill}">
+    <div class="sec-head"><div class="badge">${badge}</div><div><h3>${esc(sec.title)}</h3><small>${sec.items.length} points</small></div></div>
+    <div class="sec-body">`;
+  if (sec.audio){
+    h += `<div class="player" data-track="${sec.audio}">
+      <audio controls preload="metadata" controlsList="nodownload noplaybackrate" src="audio/${sec.audio}.mp3"></audio>
+      <div class="row">
+        <button type="button" class="pill speed">🐢 Slower</button>
+        <button type="button" class="pill help">📄 Show transcript</button>
+        <span class="plays"></span>
+      </div>
+      <div class="transcript hidden"></div>
+    </div>`;
+  }
+  h += `<p class="instr">${esc(sec.instr)}</p>`;
+  sec.items.forEach((it, i) => h += renderItem(it, i + 1));
+  return h + `</div></section>`;
+}
+
+function renderExam(){
+  $('listening').innerHTML = SECTIONS.filter(s => s.skill === 'listening').map(renderSection).join('');
+  $('grammar').innerHTML   = SECTIONS.filter(s => s.skill === 'grammar').map(renderSection).join('');
+  document.querySelectorAll('.player').forEach(setupPlayer);
+}
+
+/* ================= AUDIO ================= */
+let pendingHelp = null;
+function setupPlayer(p){
+  const track = p.dataset.track;
+  const audio = p.querySelector('audio');
+  const speed = p.querySelector('.speed');
+  const help  = p.querySelector('.help');
+  const box   = p.querySelector('.transcript');
+  const plays = p.querySelector('.plays');
+
+  const paintPlays = () => { const n = state.plays[track] || 0; plays.textContent = n ? `Played ${n}×` : ''; };
+  paintPlays();
+
+  audio.addEventListener('play', () => {
+    // pausa los otros audios
+    document.querySelectorAll('.player audio').forEach(a => { if (a !== audio) a.pause(); });
+    if (audio.currentTime < 1){ state.plays[track] = (state.plays[track] || 0) + 1; saveState(); paintPlays(); }
+  });
+
+  speed.addEventListener('click', () => {
+    const slow = audio.playbackRate === 1;
+    audio.playbackRate = slow ? 0.8 : 1;
+    speed.classList.toggle('on', slow);
+    speed.textContent = slow ? '🐢 Slower: ON' : '🐢 Slower';
+  });
+
+  const showTranscript = () => {
+    const t = TRANSCRIPTS[track];
+    let last = null;
+    box.innerHTML = t.lines.map(([spk, txt]) => {
+      const name = spk !== last ? `<b>${esc(spk)}:</b> ` : '';
+      last = spk;
+      return `<p>${name}${esc(txt)}</p>`;
+    }).join('');
+    box.classList.remove('hidden');
+    help.classList.add('used');
+    help.textContent = '📄 Hide transcript';
+  };
+
+  help.addEventListener('click', () => {
+    if (!box.classList.contains('hidden')){
+      box.classList.add('hidden'); help.textContent = '📄 Show transcript'; return;
+    }
+    if (state.transcripts[track]){ showTranscript(); return; }
+    pendingHelp = () => { state.transcripts[track] = new Date().toISOString(); saveState(); showTranscript(); };
+    $('helpModal').classList.remove('hidden');
+  });
+  if (state.transcripts[track]) help.classList.add('used');
+}
+$('helpNo').addEventListener('click', () => { pendingHelp = null; $('helpModal').classList.add('hidden'); });
+$('helpYes').addEventListener('click', () => { $('helpModal').classList.add('hidden'); if (pendingHelp) pendingHelp(); pendingHelp = null; });
+
+/* ================= RESPUESTAS ================= */
+function restoreAnswers(){
+  ALL_ITEMS.forEach(it => {
+    const v = state.answers[it.id];
+    if (!v) return;
+    if (it.type === 'mc'){
+      const r = document.querySelector(`input[name="${it.id}"][value="${v}"]`);
+      if (r) r.checked = true;
+    } else {
+      const t = document.querySelector(`input[name="${it.id}"]`);
+      if (t) t.value = v;
+    }
+  });
+  $('W1').value = state.w1 || '';
+  $('W2').value = state.w2 || '';
+}
+
+function collect(){
+  ALL_ITEMS.forEach(it => {
+    if (it.type === 'mc'){
+      const c = document.querySelector(`input[name="${it.id}"]:checked`);
+      state.answers[it.id] = c ? c.value : '';
+    } else {
+      const t = document.querySelector(`input[name="${it.id}"]`);
+      state.answers[it.id] = t ? t.value.trim() : '';
+    }
+  });
+  state.w1 = $('W1').value;
+  state.w2 = $('W2').value;
+}
+
+function wordCount(t){ return (t || '').trim().split(/\s+/).filter(Boolean).length; }
+
+function paintWc(id, text, min, max){
+  const n = wordCount(text);
+  $(id).textContent = `${n} word${n === 1 ? '' : 's'}`;
+  $(id).className = (n >= min && n <= max) ? 'good' : '';
+}
+
+function updateProgress(){
+  let done = 0;
+  ALL_ITEMS.forEach(it => {
+    const ok = !!state.answers[it.id];
+    if (ok) done++;
+    const q = document.querySelector(`.q[data-id="${it.id}"]`);
+    if (q) q.classList.toggle('answered', ok);
+  });
+  if (wordCount(state.w1)) done++;
+  if (wordCount(state.w2)) done++;
+  SPEAK_TASKS.forEach(t => { if (state.speaking[t] && state.speaking[t].saved) done++; });
+  $('progBar').style.width = (done / TOTAL_TASKS * 100) + '%';
+  $('progTxt').textContent = `${done} / ${TOTAL_TASKS} answered`;
+  paintWc('wc1', state.w1, 50, 80);
+  paintWc('wc2', state.w2, 70, 100);
+}
+
+function updateTopbar(){
+  $('whoName').firstChild.nodeValue = state.name;
+  $('whoCourse').textContent = state.course;
+  for (let i = 1; i <= MAX_EXITS; i++) $('d' + i).classList.toggle('used', i <= state.exits);
+}
+
+function show(screen){
+  $('screenStart').classList.toggle('hidden', screen !== 'start');
+  $('screenExam').classList.toggle('hidden', screen !== 'exam');
+  $('screenDone').classList.toggle('hidden', screen !== 'done');
+  $('topbar').classList.toggle('hidden', screen !== 'exam');
+}
+
+/* ================= INICIO ================= */
+$('btnStart').addEventListener('click', () => {
+  const name = $('stName').value.trim();
+  const course = $('stCourse').value.trim();
+  if (name.split(/\s+/).length < 2){ alert('Please write your full name (name and last name).'); return; }
+  if (!course){ alert('Please write your grade / course.'); return; }
+  if (!SCRIPT_URL.startsWith('https://script.google.com')){
+    alert('Aviso para el docente: falta pegar la URL de Apps Script en SCRIPT_URL.');
+  }
+  Object.assign(state, {started:true, name, course, startedAt:new Date().toISOString(),
+    submissionId: 'u2-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8)});
+  saveState();
+  updateTopbar(); updateProgress();
+  show('exam');
+  window.scrollTo(0, 0);
+});
+
+/* Guardado automático */
+['input','change'].forEach(ev => $('screenExam').addEventListener(ev, () => { collect(); saveState(); updateProgress(); }));
+
+/* Bloquear copiar / pegar / clic derecho */
+['copy','cut','paste','contextmenu','drop'].forEach(ev =>
+  document.addEventListener(ev, e => { if (state.started && !state.submitted) e.preventDefault(); })
+);
+
+/* ================= CONTROL DE PESTAÑAS ================= */
+document.addEventListener('visibilitychange', () => {
+  if (!state.started || state.submitted) return;
+  if (document.visibilityState === 'hidden'){
+    collect();
+    state.exits++;
+    saveState();
+    if (state.exits > MAX_EXITS) submitExam('AUTO_PESTAÑA');
+  } else {
+    updateTopbar();
+    showWarning();
+  }
+});
+
+function showWarning(){
+  const left = MAX_EXITS - state.exits;
+  const m = $('warnModal');
+  if (left <= 0){
+    m.className = 'modal danger';
+    $('warnTitle').textContent = 'Last chance!';
+    $('warnMsg').innerHTML = `Saliste del examen <strong>${state.exits} de ${MAX_EXITS}</strong> veces.<br>Si vuelves a salir, <strong>tu examen se enviará automáticamente</strong>.`;
+  } else {
+    m.className = 'modal caution';
+    $('warnTitle').textContent = 'You left the exam';
+    $('warnMsg').innerHTML = `Saliste del examen <strong>${state.exits} de ${MAX_EXITS}</strong> veces.<br>Te ${left === 1 ? 'queda' : 'quedan'} <strong>${left}</strong> ${left === 1 ? 'oportunidad' : 'oportunidades'}.`;
+  }
+}
+$('warnOk').addEventListener('click', () => $('warnModal').classList.add('hidden'));
+
+window.addEventListener('beforeunload', e => {
+  if (state.started && !state.submitted){ e.preventDefault(); e.returnValue = ''; }
+});
+
+/* ================= ENVÍO ================= */
+function buildPayload(){
+  return {
+    exam: EXAM_ID, submissionId: state.submissionId, name: state.name, course: state.course,
+    reason: state.reason, exits: state.exits,
+    startedAt: state.startedAt, submittedAt: state.submittedAt,
+    answers: state.answers, w1: state.w1, w2: state.w2,
+    transcripts: Object.keys(state.transcripts), plays: state.plays,
+    speaking: state.speaking
+  };
+}
+
+async function sendPayload(useBeacon){
+  const body = JSON.stringify(buildPayload());
+  if (useBeacon && navigator.sendBeacon){
+    try { navigator.sendBeacon(SCRIPT_URL, new Blob([body], {type:'text/plain;charset=utf-8'})); } catch(e){}
+  }
+  // El servidor ignora duplicados (mismo ID), así que enviar dos veces es seguro.
+  await fetch(SCRIPT_URL, {
+    method:'POST', mode:'no-cors', keepalive:true,
+    headers:{'Content-Type':'text/plain;charset=utf-8'}, body
+  });
+}
+
+async function submitExam(reason){
+  if (state.submitted) return;
+  collect();
+  document.querySelectorAll('.player audio').forEach(a => a.pause());
+  stopAllRecorders();
+  Object.assign(state, {submitted:true, reason, submittedAt:new Date().toISOString()});
+  saveState();
+  $('warnModal').classList.add('hidden');
+  $('helpModal').classList.add('hidden');
+  showDone('sending');
+  try {
+    await sendPayload(reason !== 'MANUAL');
+    state.delivered = true; saveState();
+    showDone('ok');
+  } catch(e){
+    showDone('error');
+  }
+}
+
+function showDone(status){
+  show('done');
+  const auto = state.reason && state.reason !== 'MANUAL';
+  $('btnRetry').classList.add('hidden');
+  if (status === 'sending'){
+    $('doneIcon').textContent = '⏳'; $('doneTitle').textContent = 'Sending…';
+    $('doneMsg').textContent = 'Please wait. Do not close this page.';
+  } else if (status === 'ok'){
+    $('doneIcon').textContent = auto ? '🚫' : '🎉';
+    $('doneTitle').textContent = auto ? 'Exam sent automatically' : 'Exam submitted!';
+    $('doneMsg').innerHTML = auto
+      ? `Tu examen se envió automáticamente porque saliste de la pestaña más de ${MAX_EXITS} veces.<br>Tus respuestas fueron guardadas, ${esc(state.name)}.`
+      : `¡Gracias, ${esc(state.name)}! Tus respuestas fueron enviadas a tu docente.`;
+  } else {
+    $('doneIcon').textContent = '📶'; $('doneTitle').textContent = 'Connection problem';
+    $('doneMsg').textContent = 'No se pudo enviar. Revisa tu internet y presiona el botón.';
+    $('btnRetry').classList.remove('hidden');
+  }
+}
+
+$('btnRetry').addEventListener('click', async () => {
+  showDone('sending');
+  try { await sendPayload(false); state.delivered = true; saveState(); showDone('ok'); }
+  catch(e){ showDone('error'); }
+});
+
+$('btnSubmit').addEventListener('click', () => {
+  collect(); saveState();
+  const empty = ALL_ITEMS.filter(it => !state.answers[it.id]).length;
+  const w1 = wordCount(state.w1), w2 = wordCount(state.w2);
+  let msg = 'Are you sure you want to submit your exam?';
+  if (empty) msg += `\n\n• You have ${empty} unanswered question(s).`;
+  if (w1 < 50) msg += `\n• Writing 1 has only ${w1} words (goal: 50–80).`;
+  if (w2 < 70) msg += `\n• Writing 2 has only ${w2} words (goal: 70–100).`;
+  SPEAK_TASKS.forEach((t, i) => { if (!(state.speaking[t] && state.speaking[t].saved)) msg += `\n• Speaking ${i + 1} is not recorded/saved yet.`; });
+  if (RECORDERS.some(r => r.busy())) { alert('Please wait: a recording is still recording or uploading.'); return; }
+  if (confirm(msg)) submitExam('MANUAL');
+});
+
+/* ================= SPEAKING (grabación) ================= */
+const RECORDERS = [];
+function pickMime(){
+  if (!window.MediaRecorder) return null;
+  const opts = ['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus','audio/aac'];
+  for (const m of opts){ try { if (MediaRecorder.isTypeSupported(m)) return m; } catch(e){} }
+  return '';
+}
+const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+
+function setupRecorder(box){
+  const task = box.dataset.task;
+  box.innerHTML = `
+    <div class="row">
+      <button type="button" class="recbtn start">● Record</button>
+      <button type="button" class="recbtn stop hidden">■ Stop</button>
+      <span class="timer">0:00 / ${fmt(MAX_REC_SECONDS)}</span>
+    </div>
+    <p class="recstatus"></p>
+    <audio controls class="hidden"></audio>
+    <button type="button" class="pill retry hidden">↻ Try uploading again</button>`;
+  const startBtn = box.querySelector('.start'), stopBtn = box.querySelector('.stop');
+  const timer = box.querySelector('.timer'), status = box.querySelector('.recstatus');
+  const player = box.querySelector('audio'), retry = box.querySelector('.retry');
+  let rec = null, stream = null, chunks = [], t0 = 0, tick = null, uploading = false, lastBlob = null, lastSecs = 0;
+
+  const setStatus = (txt, cls) => { status.textContent = txt; status.className = 'recstatus ' + (cls || ''); };
+  const paintSaved = () => {
+    const info = state.speaking[task];
+    if (info && info.saved){
+      setStatus(`✓ Saved (${fmt(info.seconds)}). You can listen to it or record again.`, 'ok');
+      startBtn.textContent = '● Record again';
+    } else setStatus('Not recorded yet.');
+  };
+  paintSaved();
+
+  async function start(){
+    if (state.submitted) return;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || pickMime() === null){
+      setStatus('Tu navegador no permite grabar. Usa Chrome actualizado.', 'err'); return;
+    }
+    if (RECORDERS.some(r => r !== api && r.busy())){ setStatus('Wait: another recording is in progress.', 'err'); return; }
+    try { stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true}}); }
+    catch(e){ setStatus('No hay acceso al micrófono. Presiona el candado 🔒 junto a la dirección y permite el micrófono.', 'err'); return; }
+    const mime = pickMime();
+    try { rec = new MediaRecorder(stream, mime ? {mimeType:mime, audioBitsPerSecond:32000} : {}); }
+    catch(e){ rec = new MediaRecorder(stream); }
+    chunks = [];
+    rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    rec.onstop = onStop;
+    rec.start(1000);
+    t0 = Date.now();
+    document.querySelectorAll('audio').forEach(a => a.pause());
+    startBtn.classList.add('hidden'); stopBtn.classList.remove('hidden'); player.classList.add('hidden'); retry.classList.add('hidden');
+    setStatus('Recording… speak clearly. Press Stop when you finish.', 'busy');
+    tick = setInterval(() => {
+      const s = (Date.now() - t0) / 1000;
+      timer.innerHTML = `<span class="live"></span>${fmt(s)} / ${fmt(MAX_REC_SECONDS)}`;
+      if (s >= MAX_REC_SECONDS) stop();
+    }, 250);
+  }
+
+  function stop(){
+    if (rec && rec.state !== 'inactive') rec.stop();
+    clearInterval(tick);
+  }
+
+  function onStop(){
+    if (stream) stream.getTracks().forEach(t => t.stop());
+    lastSecs = Math.round((Date.now() - t0) / 1000);
+    lastBlob = new Blob(chunks, {type: (rec && rec.mimeType) || 'audio/webm'});
+    rec = null;
+    timer.textContent = `${fmt(lastSecs)} / ${fmt(MAX_REC_SECONDS)}`;
+    stopBtn.classList.add('hidden'); startBtn.classList.remove('hidden'); startBtn.textContent = '● Record again';
+    player.src = URL.createObjectURL(lastBlob); player.classList.remove('hidden');
+    upload();
+  }
+
+  async function upload(){
+    if (!lastBlob) return;
+    uploading = true; retry.classList.add('hidden');
+    setStatus('Uploading your recording… please wait.', 'busy');
+    try {
+      const b64 = await new Promise((res, rej) => {
+        const fr = new FileReader();
+        fr.onload = () => res(String(fr.result).split(',')[1] || '');
+        fr.onerror = rej; fr.readAsDataURL(lastBlob);
+      });
+      await fetch(SCRIPT_URL, {
+        method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body: JSON.stringify({type:'audio', exam:EXAM_ID, submissionId:state.submissionId, name:state.name, course:state.course,
+                              task, mime:lastBlob.type, seconds:lastSecs, data:b64})
+      });
+      state.speaking[task] = {saved:true, seconds:lastSecs, at:new Date().toISOString(),
+                              tries:((state.speaking[task] && state.speaking[task].tries) || 0) + 1};
+      saveState(); updateProgress();
+      if (lastSecs < 20) setStatus(`✓ Saved (${fmt(lastSecs)}). It's very short: try to talk for at least 45 seconds.`, 'ok');
+      else paintSaved();
+    } catch(e){
+      setStatus('No se pudo subir la grabación. Revisa tu internet y presiona "Try uploading again".', 'err');
+      retry.classList.remove('hidden');
+    } finally { uploading = false; }
+  }
+
+  startBtn.addEventListener('click', start);
+  stopBtn.addEventListener('click', stop);
+  retry.addEventListener('click', upload);
+
+  const api = { busy: () => !!rec || uploading, stop, recording: () => !!rec };
+  RECORDERS.push(api);
+}
+function stopAllRecorders(){ RECORDERS.forEach(r => { if (r.recording()) r.stop(); }); }
+
+/* ================= ARRANQUE ================= */
+renderExam();
+document.querySelectorAll('.rec').forEach(setupRecorder);
+if (state.submitted){
+  showDone(state.delivered ? 'ok' : 'sending');
+  if (!state.delivered){
+    sendPayload(false).then(() => { state.delivered = true; saveState(); showDone('ok'); })
+                      .catch(() => showDone('error'));
+  }
+} else if (state.started){
+  restoreAnswers(); updateTopbar(); updateProgress(); show('exam');
+  if (state.exits > 0) showWarning();   // al recargar o volver a abrir la página
+} else {
+  show('start');
+}
+</script>
+</body>
+</html>
